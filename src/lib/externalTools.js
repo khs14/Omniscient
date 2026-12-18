@@ -13,6 +13,10 @@
  * @property {string} action       Short label for what the link does.
  * @property {string} description  One sentence on what the user will find there.
  * @property {(word: string) => string} url  Link for a specific word.
+ * @property {{ summary: string, filter: string }} [contentWarning]
+ *   Optional. Shown wherever the tool appears, for sites whose content may not
+ *   suit everyone. `summary` says what the user might see; `filter` says how to
+ *   limit it on the site itself.
  */
 
 /** @type {Record<string, ExternalTool>} */
@@ -26,6 +30,12 @@ export const EXTERNAL_TOOLS = {
       'Watch short movie and TV clips where actors say this word, to hear how it sounds and how it is used.',
     url: (word) =>
       `https://www.playphrase.me/#/search?q=${encodeURIComponent(word.trim().toLowerCase())}&language=en`,
+    contentWarning: {
+      summary:
+        'Clips come from a wide range of movies and TV shows, so some may include adult themes, strong language or offensive dialogue.',
+      filter:
+        'PlayPhrase.me shows all types of content by default. You can change this in its settings, and you only need to do it once.',
+    },
   },
 };
 

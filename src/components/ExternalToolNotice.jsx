@@ -1,3 +1,4 @@
+import ContentWarning from './ContentWarning.jsx';
 import ExternalBadge from './ExternalBadge.jsx';
 import './ExternalToolNotice.css';
 
@@ -18,6 +19,7 @@ export default function ExternalToolNotice({ tool }) {
         , where you can hear the word in movie and TV clips. {tool.name} is an external tool, not created by
         the Omniscient team, but we think it's a good way to learn.
       </p>
+      <ContentWarning tool={tool} keepWhenOff />
     </aside>
   );
 }

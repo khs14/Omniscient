@@ -39,12 +39,14 @@ The home page builds its subject list, topic counts and jump links from these fi
 - **Deck** (`/deck/:id`): new, learning and due counts, the word list, and a Study button. External-tool decks also explain which site the cards link to.
 - **Study** (`/deck/:id/study`): <kbd>Space</kbd> shows the answer, <kbd>1</kbd>–<kbd>4</kbd> answer Again / Hard / Good / Easy. Each button shows when the card will come back. A session shows cards due today first, then up to 10 new cards per deck per day. Cards still in short learning steps come back later in the same session.
 - **Words** (`/words`): every word across all decks, searchable, with the topics each appears in. Click a word to see all of its cards.
-- **Settings** (`/settings`): export progress to a JSON file, import it again (in this or another browser), or reset everything.
+- **Settings** (`/settings`): export progress to a JSON file, import it again (in this or another browser), reset everything, or turn content warnings for external tools on or off (on by default).
 - **Contact** (`/contact`): how to reach the creator with questions or feedback (email, LinkedIn, website), and what kinds of messages help most.
 
 ### Cinephile deck and external tools
 
 The Cinephile deck (`/deck/cinephile`, titled PlayPhrase.me) teaches each word with a short definition, then links to [PlayPhrase.me](https://www.playphrase.me/), where you can watch movie and TV clips of actors saying it. PlayPhrase.me is an independent website, not made by or affiliated with Omniscient, and the app labels it as an external tool everywhere it appears: a badge on the home page, a notice on the deck page, and a "Hear it in movies" panel with a disclaimer on the back of each card and on the word page. Links open in a new tab.
+
+Because the clips come from all kinds of movies and TV shows, some may include adult themes, strong language or offensive dialogue. PlayPhrase.me shows all content by default, so the deck page and every "Hear it in movies" panel carry a content warning that says so and tells users they can change it once in PlayPhrase.me's settings. Users who don't want the warning can turn it off with the "Show content warnings" switch inside the warning itself, or in Settings. Turning it off hides the warning everywhere; on the deck page it shrinks to a one-line "Content warnings are off" note that keeps the switch, so it can be turned back on there. The switch only hides the warning; it doesn't change what PlayPhrase.me shows.
 
 ## Adding a deck
 
@@ -141,6 +143,8 @@ All progress is stored in `localStorage` under one key, `gre-vocab:v1`:
 
 `cards` holds the ts-fsrs card state per card id (dates are converted back to `Date` objects on load). `newCards` counts new cards introduced per deck on the current local day, for the 10-per-day limit. Export files use the same format.
 
+Preferences are stored separately under `gre-vocab:prefs:v1` (currently just `{ "showContentWarnings": true }`), so exporting, importing or resetting progress never changes them.
+
 If storage is unavailable (for example, blocked in a private window), the app still works, keeps progress in memory for the visit and shows a notice.
 
 ## Code structure
@@ -150,9 +154,9 @@ src/
   data/decks/   Deck JSON files
   lib/          decks.js (loading, validation, schema), externalTools.js (third-party sites decks can link to),
                 scheduler.js (FSRS, queue, stats), storage.js (localStorage), study.js (records a review),
-                text.js, useProgress.js
+                text.js, useProgress.js, preferences.js (settings such as content warnings)
   components/   Layout, Flashcard, RatingButtons, CardDetails, DeckCard,
-                ExternalBadge, ExternalToolLink, ExternalToolNotice (.jsx + .css)
+                ContentWarning, ExternalBadge, ExternalToolLink, ExternalToolNotice (.jsx + .css)
   pages/        Home, Deck, Study, Words, Word, Settings, Contact, NotFound (.jsx + .css)
   styles/       variables.css (tokens, dark mode), global.css (reset, base, buttons)
 ```
@@ -164,7 +168,7 @@ CSS uses BEM class names prefixed with the component name (`.flashcard__back`), 
 ## Customizing
 
 - **Contact details:** edit the `CONTACT` object at the top of `src/pages/Contact.jsx`.
-- **External tools:** add an entry to `EXTERNAL_TOOLS` in `src/lib/externalTools.js` with an `id`, `name`, `homepage`, `action` (button label, e.g. "Hear it in movies"), `description` and a `url(word)` function that builds the link for a word. Then set `"externalTool": "<id>"` on a deck.
+- **External tools:** add an entry to `EXTERNAL_TOOLS` in `src/lib/externalTools.js` with an `id`, `name`, `homepage`, `action` (button label, e.g. "Hear it in movies"), `description` and a `url(word)` function that builds the link for a word. For sites whose content may not suit everyone, also add `contentWarning: { summary, filter }`: what users might see, and how to limit it on that site. It is shown on the deck page and next to every link. Then set `"externalTool": "<id>"` on a deck.
 - **Selected text** uses a white background with black text (`--color-selection-bg` and `--color-selection-text` in `variables.css`).
 - **Scrollbar** is thin and uses the accent color on the page background (`--color-scrollbar-thumb` and `--color-scrollbar-track`), so it follows dark mode. Firefox and Chrome use the standard `scrollbar-width` / `scrollbar-color` properties; Safari gets an equivalent `::-webkit-scrollbar` style.
 

@@ -6,6 +6,7 @@ import {
   parseProgressFile,
   resetProgress,
 } from '../lib/storage.js';
+import { setPreferences, usePreferences } from '../lib/preferences.js';
 import { localDayKey } from '../lib/scheduler.js';
 import { useIsPersistent, useProgress } from '../lib/useProgress.js';
 import './Settings.css';
@@ -16,6 +17,7 @@ export default function Settings() {
   const progress = useProgress();
   const persistent = useIsPersistent();
   const studied = countStudiedCards(progress);
+  const { showContentWarnings } = usePreferences();
 
   const fileInput = useRef(null);
   const [pendingImport, setPendingImport] = useState(null); // { fileName, progress, skipped }
@@ -130,6 +132,29 @@ export default function Settings() {
             </div>
           </div>
         )}
+      </section>
+
+      <section className="settings__section" aria-labelledby="settings-content-warnings">
+        <div className="settings__text">
+          <h2 id="settings-content-warnings" className="settings__title">
+            Content warnings
+          </h2>
+          <p className="settings__description" id="settings-content-warnings-description">
+            Show a warning next to external tools whose content may not suit everyone, such as movie clips
+            on PlayPhrase.me that can include adult themes or offensive dialogue. Turning this off only hides
+            the warning; it doesn't change what those sites show.
+          </p>
+        </div>
+        <label className="settings__toggle">
+          <input
+            type="checkbox"
+            className="settings__toggle-input"
+            checked={showContentWarnings}
+            onChange={(event) => setPreferences({ showContentWarnings: event.target.checked })}
+            aria-describedby="settings-content-warnings-description"
+          />
+          Show content warnings
+        </label>
       </section>
 
       <section className="settings__section settings__section--danger" aria-labelledby="settings-reset">

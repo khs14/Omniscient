@@ -19,10 +19,10 @@ export default function Study() {
 
 /** Ignore shortcuts while the user is typing in a field. */
 function isTypingTarget(target) {
-  return (
-    target instanceof HTMLElement &&
-    (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
-  );
+  if (!(target instanceof HTMLElement)) return false;
+  // Checkboxes (e.g. the content warning switch) don't take typed text, so 1–4 still rate.
+  if (target instanceof HTMLInputElement && ['checkbox', 'radio'].includes(target.type)) return false;
+  return target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName);
 }
 
 function StudySession({ deck }) {

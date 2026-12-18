@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import ContentWarning from './ContentWarning.jsx';
 import ExternalBadge from './ExternalBadge.jsx';
 import './ExternalToolLink.css';
 
@@ -17,6 +18,7 @@ export default function ExternalToolLink({ tool, word }) {
         {tool.action}: “{word}”
       </h3>
       <p className="external-tool__text">{tool.description}</p>
+      <ContentWarning tool={tool} compact />
       <a
         className="button external-tool__link"
         href={tool.url(word)}

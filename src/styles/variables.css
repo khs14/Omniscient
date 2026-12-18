@@ -19,6 +19,9 @@
   --color-on-accent: #ffffff;
   --color-danger: #a8323a;
   --color-danger-soft: #fbe9ea;
+  --color-warning: #7a4a00;
+  --color-warning-soft: #fdf3dc;
+  --color-warning-border: #e2b65a;
   --color-focus: #3646b0;
   --color-selection-bg: #ffffff;
   --color-selection-text: #000000;
@@ -85,6 +88,9 @@
     --color-on-accent: #10131a;
     --color-danger: #f0959b;
     --color-danger-soft: #3a1d22;
+    --color-warning: #f2c879;
+    --color-warning-soft: #2e2615;
+    --color-warning-border: #6b5525;
     --color-focus: #a2adf4;
     --shadow-card: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 25%);
   }
