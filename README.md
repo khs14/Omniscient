@@ -1,6 +1,6 @@
 # Omniscient: GRE vocabulary by topic
 
-**Live app:** [omniscient-sgx0.onrender.com](https://omniscient-sgx0.onrender.com/)
+**Live app:** [omniscient.kaustubhsethi.com](https://omniscient.kaustubhsethi.com/)
 
 A flashcard app for learning GRE words through topics you care about, from computer science and environmental science to bird watching, American football and movies. Each topic card uses a GRE word in a sentence about a real concept from the topic, with a source you can check, so new vocabulary attaches to ideas you already know. A Cinephile deck links every word to movie and TV clips where you can hear it spoken. Reviews are scheduled with [FSRS](https://github.com/open-spaced-repetition/ts-fsrs) and progress is saved in the browser.
 
@@ -37,7 +37,7 @@ The home page builds its subject list, topic counts and jump links from these fi
 
 - **Decks** (`/`): an introduction listing the subjects, a summary of how many topics and cards there are, jump links to each subject, and the decks grouped by subject with cards due today and new cards available. Decks that link to a third-party site carry an "External tool" badge.
 - **Deck** (`/deck/:id`): new, learning and review counts (review = learned cards due today), the word list, and a Study button. External-tool decks also explain which site the cards link to.
-- **Study** (`/deck/:id/study`): <kbd>Space</kbd> shows the answer, <kbd>1</kbd>–<kbd>4</kbd> answer Again / Hard / Good / Easy. Each button shows when the card will come back. A session shows cards due today first, then up to 10 new cards per deck per day. Cards still in short learning steps come back later in the same session.
+- **Study** (`/deck/:id/study`): <kbd>Space</kbd> shows the answer, <kbd>1</kbd>–<kbd>4</kbd> answer Again / Hard / Good / Easy. Each button shows when the card will come back. A session shows cards due today first, then up to 10 new cards per deck per day. Cards still in short learning steps come back later in the same session; the counter shows them separately ("7 cards left · 3 to repeat").
 - **Words** (`/words`): every word across all decks, searchable, with the topics each appears in. Click a word to see all of its cards.
 - **Settings** (`/settings`): export progress to a JSON file, import it again (in this or another browser), reset everything, or turn content warnings for external tools on or off (on by default).
 - **Contact** (`/contact`): how to reach the creator with questions or feedback (email, LinkedIn, website), and what kinds of messages help most.

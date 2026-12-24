@@ -36,6 +36,10 @@ function StudySession({ deck }) {
   const [preview, setPreview] = useState(null); // { now, options } computed when the card is flipped
 
   const current = session.queue[0];
+  // Cards answered once but still in learning steps come back at the end of the
+  // queue. They are counted apart, so "cards left" drops with every new answer.
+  const toRepeat = session.queue.filter((card) => session.reviewedIds.has(card.id)).length;
+  const cardsLeft = session.queue.length - toRepeat;
 
   function flip() {
     if (!current || flipped) return;
@@ -102,7 +106,12 @@ function StudySession({ deck }) {
         </Link>
         {current && (
           <p className="study__remaining">
-            {session.queue.length} {session.queue.length === 1 ? 'card' : 'cards'} left
+            {[
+              cardsLeft > 0 && `${cardsLeft} ${cardsLeft === 1 ? 'card' : 'cards'} left`,
+              toRepeat > 0 && `${toRepeat} to repeat`,
+            ]
+              .filter(Boolean)
+              .join(' · ')}
           </p>
         )}
       </header>
