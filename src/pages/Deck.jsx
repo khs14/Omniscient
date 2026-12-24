@@ -52,7 +52,7 @@ export default function Deck() {
             <dd>{stats.learning}</dd>
           </div>
           <div className="deck__stat deck__stat--due">
-            <dt>Due</dt>
+            <dt>Review</dt>
             <dd>{stats.review}</dd>
           </div>
         </dl>

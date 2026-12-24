@@ -48,18 +48,19 @@ export function setPreferences(changes) {
   notify();
 }
 
-function subscribe(listener) {
-  listeners.add(listener);
-  const onStorage = (event) => {
+// Keep several open tabs in sync. Attached once for the life of the page, so a
+// change is picked up even while nothing on screen is using preferences.
+if (typeof window !== 'undefined') {
+  window.addEventListener('storage', (event) => {
     if (event.key !== PREFERENCES_KEY && event.key !== null) return;
     current = read();
-    listener();
-  };
-  window.addEventListener('storage', onStorage); // changes made in other tabs
-  return () => {
-    listeners.delete(listener);
-    window.removeEventListener('storage', onStorage);
-  };
+    notify();
+  });
+}
+
+function subscribe(listener) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
 }
 
 /** Current preferences; re-renders whenever they change (including from other tabs). */

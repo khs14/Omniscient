@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router';
 import Flashcard from '../components/Flashcard.jsx';
 import RatingButtons from '../components/RatingButtons.jsx';
 import { getDeck } from '../lib/decks.js';
-import { buildStudyQueue, NEW_CARDS_PER_DAY, previewRatings } from '../lib/scheduler.js';
+import { buildStudyQueue, getDeckStats, NEW_CARDS_PER_DAY, previewRatings } from '../lib/scheduler.js';
 import { getCardState, getProgress } from '../lib/storage.js';
 import { recordReview } from '../lib/study.js';
 import NotFound from './NotFound.jsx';
@@ -138,6 +138,8 @@ function SessionEnd({ deck, reviewed, answers }) {
   }, []);
 
   const finished = reviewed > 0;
+  // With nothing to study, any new cards left are being held back by the daily limit.
+  const limitReached = getDeckStats(deck, getProgress(), new Date()).new > 0;
 
   return (
     <section className="study__end" aria-labelledby="study-end-title">
@@ -149,10 +151,15 @@ function SessionEnd({ deck, reviewed, answers }) {
           You reviewed <strong>{reviewed}</strong> {reviewed === 1 ? 'card' : 'cards'}
           {answers > reviewed && ` (${answers} answers, counting repeats)`}. Your progress is saved.
         </p>
-      ) : (
+      ) : limitReached ? (
         <p className="study__end-text">
           You've reviewed everything due in {deck.title} and reached today's limit of {NEW_CARDS_PER_DAY} new
           cards. Come back tomorrow.
+        </p>
+      ) : (
+        <p className="study__end-text">
+          You've studied every card in {deck.title}, and none are due for review today. The deck page shows when
+          each card comes back.
         </p>
       )}
       <div className="study__end-actions">

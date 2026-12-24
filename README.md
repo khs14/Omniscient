@@ -36,7 +36,7 @@ The home page builds its subject list, topic counts and jump links from these fi
 ## Using the app
 
 - **Decks** (`/`): an introduction listing the subjects, a summary of how many topics and cards there are, jump links to each subject, and the decks grouped by subject with cards due today and new cards available. Decks that link to a third-party site carry an "External tool" badge.
-- **Deck** (`/deck/:id`): new, learning and due counts, the word list, and a Study button. External-tool decks also explain which site the cards link to.
+- **Deck** (`/deck/:id`): new, learning and review counts (review = learned cards due today), the word list, and a Study button. External-tool decks also explain which site the cards link to.
 - **Study** (`/deck/:id/study`): <kbd>Space</kbd> shows the answer, <kbd>1</kbd>–<kbd>4</kbd> answer Again / Hard / Good / Easy. Each button shows when the card will come back. A session shows cards due today first, then up to 10 new cards per deck per day. Cards still in short learning steps come back later in the same session.
 - **Words** (`/words`): every word across all decks, searchable, with the topics each appears in. Click a word to see all of its cards.
 - **Settings** (`/settings`): export progress to a JSON file, import it again (in this or another browser), reset everything, or turn content warnings for external tools on or off (on by default).
