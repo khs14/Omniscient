@@ -169,6 +169,7 @@ CSS uses BEM class names prefixed with the component name (`.flashcard__back`), 
 
 - **Contact details:** edit the `CONTACT` object at the top of `src/pages/Contact.jsx`.
 - **External tools:** add an entry to `EXTERNAL_TOOLS` in `src/lib/externalTools.js` with an `id`, `name`, `homepage`, `action` (button label, e.g. "Hear it in movies"), `description` and a `url(word)` function that builds the link for a word. For sites whose content may not suit everyone, also add `contentWarning: { summary, filter }`: what users might see, and how to limit it on that site. It is shown on the deck page and next to every link. Then set `"externalTool": "<id>"` on a deck.
+- **Analytics:** page views are counted with Cloudflare Web Analytics, loaded by the script at the end of `index.html`. If you host your own copy, replace the token with yours or remove the script.
 - **Selected text** uses a white background with black text (`--color-selection-bg` and `--color-selection-text` in `variables.css`).
 - **Scrollbar** is thin and uses the accent color on the page background (`--color-scrollbar-thumb` and `--color-scrollbar-track`), so it follows dark mode. Firefox and Chrome use the standard `scrollbar-width` / `scrollbar-color` properties; Safari gets an equivalent `::-webkit-scrollbar` style.
 
